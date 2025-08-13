@@ -14,7 +14,7 @@ interface Tarea {
   id: number;
   descripcion: string;
   completada: boolean;
-  estado: 'pendiente' | 'en_progreso' | 'finalizada';
+  estado: EstadoTarea
 }
 function filtrarTareas(tareas: Tarea[]): Tarea[] {
   return tareas.filter(tarea => tarea.estado === 'en_progreso' || tarea.estado === 'pendiente');
@@ -105,10 +105,13 @@ type NotificacionPush = {
 
 type Notificacion = NotificacionEmail | NotificacionSMS | NotificacionPush;
 
+const historialNotificaciones: Notificacion[] = [];
 // Función que recibe una notificación y ejecuta la lógica según su tipo
 function enviarNotificacion(notificacion: Notificacion): void {
+  historialNotificaciones.push(notificacion);
   // Usamos un switch para diferenciar el comportamiento según el tipo
   switch (notificacion.tipo) {
+    
     case 'email':
       // Cuando es email, mostramos destinatario, asunto y mensaje
       console.log(`Enviando EMAIL a ${notificacion.destinatario}`);
@@ -155,6 +158,9 @@ enviarNotificacion({
   dispositivoId: 'abc123',
   mensaje: 'Tienes una nueva notificación.',
 });
+
+console.log('\nHistorial de notificaciones enviadas:');
+console.log(historialNotificaciones);
 
 /*### 4. Validación de formularios dinámicos
 
